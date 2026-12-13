@@ -13,15 +13,18 @@ permissions: {}
 jobs:
   rerun:
     runs-on: ubuntu-26.04
+    timeout-minutes: 60
     permissions:
       actions: write # to rerun the failed jobs
     steps:
       # A cancelled run stays as it is, and so does a run that a newer run of
-      # the same branch has replaced: its rerun would cancel the newer run or
+      # the same branch has replaced: rerunning it would waste the runners or
       # deploy an older commit.
       - run: |
-          until [[ $(gh run view "$RUN_ID" --json status --jq .status) == completed ]]; do
-            sleep 30
+          while true; do
+            status=$(gh run view "$RUN_ID" --json status --jq .status)
+            [[ $status == completed ]] && break
+            sleep 10
           done
           run=$(gh run view "$RUN_ID" --json conclusion,event,headBranch,workflowDatabaseId)
           latest=$(

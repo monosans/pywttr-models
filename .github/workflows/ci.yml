@@ -6,7 +6,8 @@ on:
   pull_request:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+  # A rerun waits for a newer run of the pull request instead of cancelling it.
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
 permissions: {}
 jobs:
   check:
