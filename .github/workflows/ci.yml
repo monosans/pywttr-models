@@ -23,7 +23,7 @@ jobs:
   flaky:
     runs-on: ubuntu-26.04
     steps:
-      - run: test "$GITHUB_RUN_ATTEMPT" -ge 3
+      - run: "false"
   pre-commit:
     runs-on: ubuntu-26.04
     steps:
