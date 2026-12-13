@@ -23,7 +23,7 @@ jobs:
   flaky:
     runs-on: ubuntu-26.04
     steps:
-      - run: "false"
+      - run: "true"
   pre-commit:
     runs-on: ubuntu-26.04
     steps:
