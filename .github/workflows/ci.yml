@@ -13,12 +13,22 @@ jobs:
   check:
     if: ${{ always() && github.event_name == 'pull_request' }}
     needs:
+      - flaky
       - pre-commit
     runs-on: ubuntu-26.04
     steps:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # release/v1
         with:
           jobs: ${{ toJSON(needs) }}
+  flaky:
+    runs-on: ubuntu-26.04
+    steps:
+      - run: echo "$GITHUB_RUN_ATTEMPT" > attempt.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: same-name
+          path: attempt.txt
+      - run: test "$GITHUB_RUN_ATTEMPT" -ge 2
   pre-commit:
     runs-on: ubuntu-26.04
     steps:
