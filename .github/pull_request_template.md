@@ -5,6 +5,9 @@ style: `fix: ...`, `feat: ...`, `docs: ...`, `refactor: ...`, `test: ...`, `chor
 CI runs the linters. To catch failures before you push, run:
 
 uvx prek run --all-files
+
+CodeRabbit reviews the pull request a few minutes after you open it. Fix or
+answer each of its findings: AGENTS.md says how.
 -->
 
 ## Summary
